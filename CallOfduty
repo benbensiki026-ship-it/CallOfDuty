@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Call of Duty Signup 7-Step</title>
+  <style>
+    /* Base Reset & Font */
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      background: linear-gradient(135deg, #000000, #1a1a1a);
+      font-family: 'Orbitron', monospace, sans-serif;
+      color: #e6e6e6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      user-select: none;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      background: #0d0d0d;
+      border: 2px solid #e60000;
+      width: 400px;
+      padding: 30px 30px 40px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #e60000;
+      display: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .container.active {
+      display: block;
+      animation: glitch-in 0.8s ease forwards;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+      color: #ff0000;
+      text-shadow:
+         0 0 5px #ff0000,
+         0 0 10px #ff0000,
+         0 0 20px #ff0000;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      font-size: 14px;
+      letter-spacing: 1.2px;
+      font-weight: 700;
+      color: #ccc;
+      text-shadow: 0 0 4px #550000;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 8px;
+      background: #1a1a1a;
+      border: 1.8px solid #440000;
+      border-radius: 5px;
+      color: #e6e6e6;
+      font-size: 16px;
+      font-family: 'Orbitron', monospace, sans-serif;
+      letter-spacing: 0.8px;
+      transition: border-color 0.3s ease;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      border-color: #ff0000;
+      outline: none;
+      box-shadow: 0 0 6px #ff0000;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px 0;
+      margin-top: 30px;
+      background: #ff0000;
+      border: none;
+      border-radius: 6px;
+      color: #111;
+      font-weight: 900;
+      font-size: 18px;
+      cursor: pointer;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      text-shadow: 0 0 5px #ff0000;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background: #ff4d4d;
+      color: #fff;
+      text-shadow: 0 0 15px #ff4d4d;
+    }
+
+    .error {
+      margin-top: 10px;
+      color: #ff3333;
+      font-weight: 700;
+      font-size: 14px;
+      min-height: 20px;
+      text-shadow: 0 0 3px #ff0000;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .flex-row select {
+      flex: 1;
+    }
+
+    /* Glitch effect animation */
+    @keyframes glitch-in {
+      0% {
+        opacity: 0;
+        transform: translateX(-10px);
+        filter: drop-shadow(0 0 2px #ff0000);
+      }
+      50% {
+        opacity: 0.7;
+        transform: translateX(5px);
+        filter: drop-shadow(0 0 6px #ff0000);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+        filter: drop-shadow(0 0 10px #ff0000);
+      }
+    }
+
+    /* Fixed logout button top-right */
+    #logoutFixedBtn {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background: #550000;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: 'Orbitron', monospace, sans-serif;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+      z-index: 9999;
+      box-shadow: 0 0 10px #ff0000;
+      transition: background-color 0.3s ease;
+    }
+    #logoutFixedBtn:hover {
+      background: #880000;
+    }
+
+    /* Responsive for smaller screens */
+    @media (max-width: 480px) {
+      #logoutFixedBtn {
+        padding: 8px 12px;
+        font-size: 14px;
+        top: 10px;
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Fixed logout button -->
+<button id="logoutFixedBtn" onclick="logout()">LOGOUT</button>
+
+<!-- Page 1: Username & Email -->
+<section class="container active" id="page1">
+  <h1>CREATE USERNAME & EMAIL</h1>
+  <label for="username">Username</label>
+  <input type="text" id="username" placeholder="Your username" autocomplete="off" />
+  <label for="email">Email Address</label>
+  <input type="email" id="email" placeholder="you@example.com" autocomplete="off" />
+  <div class="error" id="error1"></div>
+  <button onclick="validatePage1()">NEXT</button>
+</section>
+
+<!-- Page 2: Password -->
+<section class="container" id="page2">
+  <h1>CREATE STRONG PASSWORD</h1>
+  <label for="password">Password</label>
+  <input type="password" id="password" placeholder="Strong password" autocomplete="off" />
+  <div class="error" id="error2"></div>
+  <button onclick="validatePage2()">NEXT</button>
+</section>
+
+<!-- Page 3: Birthdate -->
+<section class="container" id="page3">
+  <h1>ENTER YOUR BIRTHDATE</h1>
+  <label>Birthdate</label>
+  <div class="flex-row">
+    <select id="birthDay"><option value="">DAY</option></select>
+    <select id="birthMonth">
+      <option value="">MONTH</option>
+      <option value="1">JAN</option><option value="2">FEB</option><option value="3">MAR</option>
+      <option value="4">APR</option><option value="5">MAY</option><option value="6">JUN</option>
+      <option value="7">JUL</option><option value="8">AUG</option><option value="9">SEP</option>
+      <option value="10">OCT</option><option value="11">NOV</option><option value="12">DEC</option>
+    </select>
+    <select id="birthYear"><option value="">YEAR</option></select>
+  </div>
+  <div class="error" id="error3"></div>
+  <button onclick="validatePage3()">NEXT</button>
+</section>
+
+<!-- Page 4: Country -->
+<section class="container" id="page4">
+  <h1>SELECT YOUR COUNTRY</h1>
+  <label for="country">Country</label>
+  <select id="country">
+    <option value="">SELECT COUNTRY</option>
+    <option value="USA">USA</option>
+    <option value="UK">UK</option>
+    <option value="Canada">CANADA</option>
+    <option value="Australia">AUSTRALIA</option>
+    <option value="Other">OTHER</option>
+  </select>
+  <div class="error" id="error4"></div>
+  <button onclick="validatePage4()">NEXT</button>
+</section>
+
+<!-- Page 5: Platform -->
+<section class="container" id="page5">
+  <h1>CHOOSE YOUR PLATFORM</h1>
+  <label for="platform">Platform</label>
+  <select id="platform">
+    <option value="">SELECT PLATFORM</option>
+    <option value="PC">PC</option>
+    <option value="Xbox">XBOX</option>
+    <option value="PlayStation">PLAYSTATION</option>
+    <option value="Mobile">MOBILE</option>
+  </select>
+  <div class="error" id="error5"></div>
+  <button onclick="validatePage5()">NEXT</button>
+</section>
+
+<!-- Page 6: Security Question -->
+<section class="container" id="page6">
+  <h1>SECURITY QUESTION</h1>
+  <label for="securityQuestion">SELECT QUESTION</label>
+  <select id="securityQuestion">
+    <option value="">CHOOSE QUESTION</option>
+    <option value="pet">What is your pet's name?</option>
+    <option value="school">What is your first school's name?</option>
+    <option value="city">In which city were you born?</option>
+  </select>
+  <label for="securityAnswer">Answer</label>
+  <input type="text" id="securityAnswer" placeholder="Your answer" autocomplete="off" />
+  <div class="error" id="error6"></div>
+  <button onclick="validatePage6()">NEXT</button>
+</section>
+
+<!-- Page 7: Review & Confirm -->
+<section class="container" id="page7">
+  <h1>REVIEW & CONFIRM</h1>
+  <div><strong>Username:</strong> <span id="reviewUsername"></span></div>
+  <div><strong>Email:</strong> <span id="reviewEmail"></span></div>
+  <div><strong>Birthdate:</strong> <span id="reviewBirthdate"></span></div>
+  <div><strong>Country:</strong> <span id="reviewCountry"></span></div>
+  <div><strong>Platform:</strong> <span id="reviewPlatform"></span></div>
+  <div><strong>Security Question:</strong> <span id="reviewSecQuestion"></span></div>
+  <div><strong>Security Answer:</strong> <span id="reviewSecAnswer"></span></div>
+  <button onclick="submitSignup()">CONFIRM & GO TO CALL OF DUTY</button>
+</section>
+
+<script>
+  const birthDaySelect = document.getElementById('birthDay');
+  for(let i=1; i<=31; i++) {
+    let opt = document.createElement('option');
+    opt.value = i; opt.textContent = i;
+    birthDaySelect.appendChild(opt);
+  }
+  const birthYearSelect = document.getElementById('birthYear');
+  const currentYear = new Date().getFullYear();
+  for(let y = currentYear; y >= 1900; y--) {
+    let opt = document.createElement('option');
+    opt.value = y; opt.textContent = y;
+    birthYearSelect.appendChild(opt);
+  }
+
+  const userData = {};
+
+  function showPage(n) {
+    document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+    document.getElementById('page'+n).classList.add('active');
+    if(n === 7) fillReview();
+  }
+
+  function validateEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function validatePage1() {
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const error = document.getElementById('error1');
+    error.textContent = '';
+    if(!username) {
+      error.textContent = 'Username required.';
+      return;
+    }
+    if(!validateEmail(email)) {
+      error.textContent = 'Valid email required.';
+      return;
+    }
+    userData.username = username;
+    userData.email = email;
+    showPage(2);
+  }
+
+  function validatePage2() {
+    const pw = document.getElementById('password').value.trim();
+    const error = document.getElementById('error2');
+    error.textContent = '';
+    if(pw.length < 8) {
+      error.textContent = 'Password must be at least 8 characters.';
+      return;
+    }
+    userData.password = pw;
+    showPage(3);
+  }
+
+  function validatePage3() {
+    const day = document.getElementById('birthDay').value;
+    const month = document.getElementById('birthMonth').value;
+    const year = document.getElementById('birthYear').value;
+    const error = document.getElementById('error3');
+    error.textContent = '';
+    if(!day || !month || !year) {
+      error.textContent = 'Complete birthdate required.';
+      return;
+    }
+    const date = new Date(year, month-1, day);
+    if(date.getFullYear() != year || date.getMonth() != month-1 || date.getDate() != day){
+      error.textContent = 'Invalid birthdate.';
+      return;
+    }
+    userData.birthDay = day;
+    userData.birthMonth = month;
+    userData.birthYear = year;
+    showPage(4);
+  }
+
+  function validatePage4() {
+    const country = document.getElementById('country').value;
+    const error = document.getElementById('error4');
+    error.textContent = '';
+    if(!country){
+      error.textContent = 'Select your country.';
+      return;
+    }
+    userData.country = country;
+    showPage(5);
+  }
+
+  function validatePage5() {
+    const platform = document.getElementById('platform').value;
+    const error = document.getElementById('error5');
+    error.textContent = '';
+    if(!platform){
+      error.textContent = 'Select your platform.';
+      return;
+    }
+    userData.platform = platform;
+    showPage(6);
+  }
+
+  function validatePage6() {
+    const question = document.getElementById('securityQuestion').value;
+    const answer = document.getElementById('securityAnswer').value.trim();
+    const error = document.getElementById('error6');
+    error.textContent = '';
+    if(!question){
+      error.textContent = 'Select a security question.';
+      return;
+    }
+    if(!answer){
+      error.textContent = 'Answer cannot be empty.';
+      return;
+    }
+    userData.securityQuestion = question;
+    userData.securityAnswer = answer;
+    showPage(7);
+  }
+
+  function fillReview() {
+    document.getElementById('reviewUsername').textContent = userData.username || '';
+    document.getElementById('reviewEmail').textContent = userData.email || '';
+    document.getElementById('reviewBirthdate').textContent = userData.birthMonth + '/' + userData.birthDay + '/' + userData.birthYear;
+    document.getElementById('reviewCountry').textContent = userData.country || '';
+    document.getElementById('reviewPlatform').textContent = userData.platform || '';
+    let qText = '';
+    switch(userData.securityQuestion){
+      case 'pet': qText = "What is your pet's name?"; break;
+      case 'school': qText = "What is your first school's name?"; break;
+      case 'city': qText = "In which city were you born?"; break;
+    }
+    document.getElementById('reviewSecQuestion').textContent = qText;
+    document.getElementById('reviewSecAnswer').textContent = userData.securityAnswer || '';
+  }
+
+  function submitSignup() {
+    // Save userData to localStorage
+    localStorage.setItem('codUserData', JSON.stringify(userData));
+    
+    alert('Thanks for signing up, ' + userData.username + '! Redirecting you to Call of Duty...');
+    window.location.href = 'https://www.callofduty.com/';
+  }
+
+  function logout() {
+    localStorage.removeItem('codUserData');
+    alert('You have logged out. You can sign up again now.');
+    showPage(1);
+  }
+
+  // Check if user already signed up
+  window.onload = function() {
+    const savedUser = localStorage.getItem('codUserData');
+    if(savedUser) {
+      const user = JSON.parse(savedUser);
+      alert('Welcome back, ' + user.username + '! Redirecting to Call of Duty...');
+      window.location.href = 'https://www.callofduty.com/';
+    }
+  }
+</script>
+
+</body>
+</html>
